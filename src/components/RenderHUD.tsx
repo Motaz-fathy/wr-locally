@@ -132,7 +132,7 @@ export default function MatchFeed() {
   return (
     <aside
       aria-label="لوحة تشخيص وتفاصيل نمط الرندرة"
-      className="my-6 rounded-xl border border-neutral-200 bg-neutral-900 text-white shadow-lg overflow-hidden transition-all duration-300"
+      className="my-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-900 text-white shadow-lg overflow-hidden transition-all duration-300"
     >
       {/* HUD Header Bar */}
       <div className="px-4 py-3 bg-neutral-950 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800">

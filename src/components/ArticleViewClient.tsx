@@ -68,7 +68,7 @@ export default function ArticleViewClient({
         {/* 2-Column Responsive Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-4">
           {/* Main Article Content (8 cols on lg) */}
-          <main className="lg:col-span-8 bg-white">
+          <main className="lg:col-span-8 bg-white dark:bg-neutral-950">
             <ArticleHeader
               article={article}
               fontSize={fontSize}

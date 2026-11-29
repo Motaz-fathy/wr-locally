@@ -65,9 +65,9 @@ export default function Sidebar() {
       </div>
 
       {/* Most Read Articles */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
-        <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
-          <h3 className="text-base font-bold text-neutral-950 font-cairo flex items-center gap-2">
+      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-xs">
+        <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3 mb-4">
+          <h3 className="text-base font-bold text-neutral-950 dark:text-white font-cairo flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-bbc-red" />
             {t('mostRead.title', 'home')}
           </h3>
@@ -81,10 +81,10 @@ export default function Sidebar() {
             <Link
               key={story.rank}
               href={story.href}
-              className="flex items-start gap-3.5 group pb-3.5 border-b border-neutral-100 last:border-0 last:pb-0"
+              className="flex items-start gap-3.5 group pb-3.5 border-b border-neutral-100 dark:border-neutral-800 last:border-0 last:pb-0"
             >
               {/* Numeric Ranking Badge */}
-              <span className="w-8 h-8 rounded-lg bg-neutral-100 text-neutral-800 font-mono font-black text-lg flex items-center justify-center flex-shrink-0 group-hover:bg-bbc-red group-hover:text-white transition duration-200 shadow-2xs">
+              <span className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-mono font-black text-lg flex items-center justify-center flex-shrink-0 group-hover:bg-bbc-red group-hover:text-white transition duration-200 shadow-2xs">
                 {story.rank}
               </span>
 
@@ -97,7 +97,7 @@ export default function Sidebar() {
                     </span>
                   )}
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-bbc-red transition line-clamp-2 leading-snug font-cairo">
+                <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-bbc-red transition line-clamp-2 leading-snug font-cairo">
                   {story.title}
                 </h4>
               </div>
@@ -110,8 +110,8 @@ export default function Sidebar() {
       <InteractivePoll />
 
       {/* Related Stories */}
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
-        <h3 className="text-base font-bold text-neutral-950 font-cairo mb-4 border-b border-neutral-200 pb-3 flex items-center gap-2">
+      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-xs">
+        <h3 className="text-base font-bold text-neutral-950 dark:text-white font-cairo mb-4 border-b border-neutral-200 dark:border-neutral-800 pb-3 flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-amber-500" />
           {t('related.title', 'home')}
         </h3>
@@ -121,15 +121,15 @@ export default function Sidebar() {
             <Link
               key={story.id}
               href={story.href}
-              className="block group space-y-2 pb-3.5 border-b border-neutral-100 last:border-0 last:pb-0"
+              className="block group space-y-2 pb-3.5 border-b border-neutral-100 dark:border-neutral-800 last:border-0 last:pb-0"
             >
-              <div className="flex items-center justify-between text-[11px] text-neutral-500">
+              <div className="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
                 <span className="font-bold text-bbc-red">{story.category}</span>
                 {story.renderMode && (
                   <RenderModeBadge mode={story.renderMode} size="sm" />
                 )}
               </div>
-              <h4 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-bbc-red transition line-clamp-2 leading-snug font-cairo">
+              <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-bbc-red transition line-clamp-2 leading-snug font-cairo">
                 {story.title}
               </h4>
               <span className="text-[11px] text-neutral-400 font-mono block">

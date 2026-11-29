@@ -127,7 +127,7 @@ export default function LiveMatchHub({ initialEvents }: LiveMatchHubProps) {
   };
 
   return (
-    <div className="my-8 rounded-2xl border border-neutral-200 bg-neutral-950 text-white shadow-xl overflow-hidden">
+    <div className="my-8 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-950 text-white shadow-xl overflow-hidden">
       {/* Live Match Scoreboard Header */}
       <div className="bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 p-5 border-b border-neutral-800">
         <div className="flex items-center justify-between mb-4">

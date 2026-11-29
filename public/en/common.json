@@ -28,6 +28,11 @@
       "select": "Language",
       "ar": "العربية",
       "en": "English"
+    },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "toggle": "Toggle theme"
     }
   },
   "footer": {

@@ -3,6 +3,7 @@
 import React, { useEffect, Suspense } from "react";
 import Script from "next/script";
 import { useSearchParams, usePathname } from "next/navigation";
+import { useTheme } from "@/context/ThemeContext";
 
 interface HamsaWebReaderProps {
   projectId?: string;
@@ -33,7 +34,7 @@ function HamsaWebReaderContent({
   baseUrl = DEFAULT_BASE_URL,
   apiUrl = DEFAULT_API_URL,
   placement = "floating",
-  theme = "dark",
+  theme,
   language = "EGY",
   languages,
   uiLanguage,
@@ -42,12 +43,21 @@ function HamsaWebReaderContent({
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
+  let siteTheme: "dark" | "light" = "dark";
+  try {
+    const themeCtx = useTheme();
+    siteTheme = themeCtx.theme;
+  } catch {
+    // Fallback if ThemeProvider is not present
+  }
+
   const activeProjectId = searchParams.get("projectId") || projectId;
   const activeBaseUrl = searchParams.get("baseUrl") || baseUrl;
   const activeApiUrl = searchParams.get("apiUrl") || apiUrl;
   const activePlacement =
     (searchParams.get("placement") as "floating" | "inline") || placement;
-  const activeTheme = (searchParams.get("theme") as "dark" | "light") || theme;
+  const activeTheme =
+    (searchParams.get("theme") as "dark" | "light") || theme || siteTheme;
   const activeLanguage = searchParams.get("language") || language;
   const activeLanguages = searchParams.get("languages") || languages;
   const activeUiLanguage = searchParams.get("uiLanguage") || uiLanguage || undefined;

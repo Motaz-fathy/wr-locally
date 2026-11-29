@@ -133,7 +133,7 @@ export default function HomePage() {
           {/* Main Featured Lead (8 Cols) */}
           <div className="lg:col-span-8 space-y-8">
             <div className="border-b-2 border-bbc-red pb-2 flex items-center justify-between">
-              <h2 className="text-xl sm:text-2xl font-black font-cairo text-neutral-950">
+              <h2 className="text-xl sm:text-2xl font-black font-cairo text-neutral-950 dark:text-white">
                 {t('featured.heading', 'home')}
               </h2>
               {mainStory.renderMode && <RenderModeBadge mode={mainStory.renderMode} size="sm" />}
@@ -141,8 +141,8 @@ export default function HomePage() {
 
             {/* Featured Article Card */}
             {mainStory.title && (
-              <article className="group bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-200">
+              <article className="group bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-sm hover:shadow-md transition">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={mainStory.mainImage?.url}
@@ -157,7 +157,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-xs text-neutral-500 font-mono">
+                  <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 font-mono">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{t('featured.readTime', 'home', { minutes: mainStory.readingTimeMinutes || 4 })}</span>
                     <span>•</span>
@@ -165,16 +165,16 @@ export default function HomePage() {
                   </div>
 
                   <Link href={`/articles/${mainStory.slug}`}>
-                    <h3 className="text-xl sm:text-2xl font-bold font-cairo text-neutral-950 group-hover:text-bbc-red transition leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-bold font-cairo text-neutral-950 dark:text-white group-hover:text-bbc-red transition leading-snug">
                       {mainStory.title}
                     </h3>
                   </Link>
 
-                  <p className="text-neutral-600 text-sm leading-relaxed line-clamp-3">
+                  <p className="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed line-clamp-3">
                     {mainStory.lead}
                   </p>
 
-                  <div className="pt-4 flex items-center justify-between border-t border-neutral-100">
+                  <div className="pt-4 flex items-center justify-between border-t border-neutral-100 dark:border-neutral-800">
                     <Link
                       href={`/articles/${mainStory.slug}`}
                       className="inline-flex items-center gap-1.5 text-bbc-red hover:text-bbc-darkred font-bold text-sm"
@@ -191,7 +191,7 @@ export default function HomePage() {
 
             {/* Other 3 Mode Cards Grid */}
             <div className="space-y-4 pt-4">
-              <h3 className="text-lg font-bold font-cairo text-neutral-950 border-b border-neutral-200 pb-2">
+              <h3 className="text-lg font-bold font-cairo text-neutral-950 dark:text-white border-b border-neutral-200 dark:border-neutral-800 pb-2">
                 {t('remaining.heading', 'home')}
               </h3>
 
@@ -200,19 +200,19 @@ export default function HomePage() {
                 {isrStory.title && (
                   <Link
                     href={`/articles/${isrStory.slug}`}
-                    className="bg-white p-4 rounded-xl border border-neutral-200 hover:border-purple-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
+                    className="bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-purple-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-purple-700">{t('remaining.isrBadge', 'home')}</span>
+                        <span className="text-xs font-bold text-purple-700 dark:text-purple-400">{t('remaining.isrBadge', 'home')}</span>
                         <RenderModeBadge mode="ISR" size="sm" showIcon={false} />
                       </div>
-                      <h4 className="font-bold text-sm text-neutral-900 group-hover:text-purple-700 transition line-clamp-2 font-cairo">
+                      <h4 className="font-bold text-sm text-neutral-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400 transition line-clamp-2 font-cairo">
                         {isrStory.title}
                       </h4>
-                      <p className="text-xs text-neutral-600 line-clamp-2">{isrStory.lead}</p>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2">{isrStory.lead}</p>
                     </div>
-                    <span className="text-xs text-purple-600 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100">
+                    <span className="text-xs text-purple-600 dark:text-purple-400 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100 dark:border-neutral-800">
                       {t('remaining.isrLink', 'home')}
                     </span>
                   </Link>
@@ -222,19 +222,19 @@ export default function HomePage() {
                 {ssrStory.title && (
                   <Link
                     href={`/articles/${ssrStory.slug}`}
-                    className="bg-white p-4 rounded-xl border border-neutral-200 hover:border-amber-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
+                    className="bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-amber-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-700">{t('remaining.ssrBadge', 'home')}</span>
+                        <span className="text-xs font-bold text-amber-700 dark:text-amber-400">{t('remaining.ssrBadge', 'home')}</span>
                         <RenderModeBadge mode="SSR" size="sm" showIcon={false} />
                       </div>
-                      <h4 className="font-bold text-sm text-neutral-900 group-hover:text-amber-700 transition line-clamp-2 font-cairo">
+                      <h4 className="font-bold text-sm text-neutral-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition line-clamp-2 font-cairo">
                         {ssrStory.title}
                       </h4>
-                      <p className="text-xs text-neutral-600 line-clamp-2">{ssrStory.lead}</p>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2">{ssrStory.lead}</p>
                     </div>
-                    <span className="text-xs text-amber-600 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100">
+                    <span className="text-xs text-amber-600 dark:text-amber-400 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100 dark:border-neutral-800">
                       {t('remaining.ssrLink', 'home')}
                     </span>
                   </Link>
@@ -244,19 +244,19 @@ export default function HomePage() {
                 {csrStory.title && (
                   <Link
                     href={`/articles/${csrStory.slug}`}
-                    className="bg-white p-4 rounded-xl border border-neutral-200 hover:border-blue-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
+                    className="bg-white dark:bg-neutral-900 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:border-blue-500 hover:shadow-md transition space-y-2.5 flex flex-col justify-between group"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-blue-700">{t('remaining.csrBadge', 'home')}</span>
+                        <span className="text-xs font-bold text-blue-700 dark:text-blue-400">{t('remaining.csrBadge', 'home')}</span>
                         <RenderModeBadge mode="CSR" size="sm" showIcon={false} />
                       </div>
-                      <h4 className="font-bold text-sm text-neutral-900 group-hover:text-blue-700 transition line-clamp-2 font-cairo">
+                      <h4 className="font-bold text-sm text-neutral-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition line-clamp-2 font-cairo">
                         {csrStory.title}
                       </h4>
-                      <p className="text-xs text-neutral-600 line-clamp-2">{csrStory.lead}</p>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2">{csrStory.lead}</p>
                     </div>
-                    <span className="text-xs text-blue-600 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100">
+                    <span className="text-xs text-blue-600 dark:text-blue-400 font-bold flex items-center gap-1 pt-2 border-t border-neutral-100 dark:border-neutral-800">
                       {t('remaining.csrLink', 'home')}
                     </span>
                   </Link>
@@ -268,9 +268,9 @@ export default function HomePage() {
           {/* Right Sidebar (4 Cols) */}
           <div className="lg:col-span-4 space-y-6">
             {/* Most Read Box */}
-            <div className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs">
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
-                <h3 className="text-base font-bold text-neutral-950 font-cairo flex items-center gap-2">
+            <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-xs">
+              <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3 mb-4">
+                <h3 className="text-base font-bold text-neutral-950 dark:text-white font-cairo flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-bbc-red" />
                   {t('sidebar.mostRead', 'home')}
                 </h3>
@@ -281,14 +281,14 @@ export default function HomePage() {
                   <Link
                     key={story.rank}
                     href={story.href}
-                    className="flex items-start gap-3.5 group pb-3.5 border-b border-neutral-100 last:border-0 last:pb-0"
+                    className="flex items-start gap-3.5 group pb-3.5 border-b border-neutral-100 dark:border-neutral-800 last:border-0 last:pb-0"
                   >
-                    <span className="w-8 h-8 rounded-lg bg-neutral-100 text-neutral-800 font-mono font-black text-base flex items-center justify-center flex-shrink-0 group-hover:bg-bbc-red group-hover:text-white transition duration-200">
+                    <span className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-mono font-black text-base flex items-center justify-center flex-shrink-0 group-hover:bg-bbc-red group-hover:text-white transition duration-200">
                       {story.rank}
                     </span>
                     <div className="space-y-1">
                       <span className="text-[11px] text-bbc-red font-bold">{story.category}</span>
-                      <h4 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-bbc-red transition line-clamp-2 font-cairo leading-snug">
+                      <h4 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-bbc-red transition line-clamp-2 font-cairo leading-snug">
                         {story.title}
                       </h4>
                     </div>
@@ -321,26 +321,26 @@ export default function HomePage() {
       </div>
 
       {/* Comprehensive Editorial & Technical Dossier Section */}
-      <section className="bbc-container mt-12 pt-10 border-t-2 border-neutral-200">
-        <div className="bg-neutral-50 rounded-3xl p-6 sm:p-10 border border-neutral-200 space-y-6">
-          <div className="border-b border-neutral-200 pb-4">
+      <section className="bbc-container mt-12 pt-10 border-t-2 border-neutral-200 dark:border-neutral-800">
+        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-3xl p-6 sm:p-10 border border-neutral-200 dark:border-neutral-800 space-y-6">
+          <div className="border-b border-neutral-200 dark:border-neutral-800 pb-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bbc-red/10 text-bbc-red text-xs font-bold font-mono mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{language === 'ar' ? 'ملف استقصائي خاص' : 'Special Investigative Dossier'}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black font-cairo text-neutral-950">
+            <h2 className="text-2xl sm:text-3xl font-black font-cairo text-neutral-950 dark:text-white">
               {language === 'ar'
                 ? 'تحولات الإعلام الرقمي وهندسة السرعة الفائقة في غرف الأخبار الحديثة'
                 : 'Digital Media Transformations & Ultra-High Speed Architecture in Modern Newsrooms'}
             </h2>
-            <p className="text-neutral-600 text-sm mt-1">
+            <p className="text-neutral-600 dark:text-neutral-400 text-sm mt-1">
               {language === 'ar'
                 ? 'قراءة متعمقة في كواليس صناعة المحتوى الإخباري والرياضي وتكامل تقنيات الرندرة الأربعة مع القراءة الصوتية الذكية'
                 : 'An in-depth examination of digital newsroom workflows and the integration of four rendering paradigms with AI audio reading.'}
             </p>
           </div>
 
-          <div className="space-y-4 text-neutral-800 leading-[1.85] text-sm sm:text-base">
+          <div className="space-y-4 text-neutral-800 dark:text-neutral-300 leading-[1.85] text-sm sm:text-base">
             {language === 'ar' ? (
               <>
                 <p>

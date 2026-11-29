@@ -19,8 +19,8 @@ export default function ArticleMedia({ image }: ArticleMediaProps) {
 
   return (
     <>
-      <figure className="my-6 space-y-2 rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-200 group">
+      <figure className="my-6 space-y-2 rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imgSrc}
@@ -43,9 +43,9 @@ export default function ArticleMedia({ image }: ArticleMediaProps) {
         </div>
 
         {/* BBC Caption & Credit */}
-        <figcaption className="p-3.5 text-xs text-neutral-600 bg-neutral-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="leading-relaxed text-neutral-700">{image.caption}</span>
-          <span className="flex items-center gap-1 text-[11px] text-neutral-500 font-mono flex-shrink-0">
+        <figcaption className="p-3.5 text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-50/80 dark:bg-neutral-900/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span className="leading-relaxed text-neutral-700 dark:text-neutral-300">{image.caption}</span>
+          <span className="flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono flex-shrink-0">
             <Camera className="w-3.5 h-3.5 text-neutral-400" />
             <span>{image.credit}</span>
           </span>

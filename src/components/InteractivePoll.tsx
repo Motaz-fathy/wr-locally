@@ -27,7 +27,7 @@ export default function InteractivePoll() {
   };
 
   return (
-    <div className="my-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm">
+    <div className="my-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-3">
         <span className="p-1 rounded bg-bbc-red/10 text-bbc-red">
           <HelpCircle className="w-4 h-4" />
@@ -35,7 +35,7 @@ export default function InteractivePoll() {
         <span className="text-xs font-bold text-bbc-red font-cairo">استطلاع رأي القراء</span>
       </div>
 
-      <h4 className="font-bold text-sm sm:text-base text-neutral-900 mb-4 font-cairo leading-snug">
+      <h4 className="font-bold text-sm sm:text-base text-neutral-900 dark:text-white mb-4 font-cairo leading-snug">
         هل تؤيد نشر تقييمات حكام الـ VAR علناً بعد كل جولة في الدوري الإنجليزي؟
       </h4>
 
@@ -52,9 +52,9 @@ export default function InteractivePoll() {
               className={`w-full text-right p-3 rounded-xl border transition-all relative overflow-hidden text-xs sm:text-sm font-medium ${
                 hasVoted
                   ? isSelected
-                    ? 'border-bbc-red bg-red-50 text-neutral-900 font-bold'
-                    : 'border-neutral-200 bg-white text-neutral-700'
-                  : 'border-neutral-200 bg-white hover:border-bbc-red hover:bg-neutral-50 text-neutral-800'
+                    ? 'border-bbc-red bg-red-50 dark:bg-red-950/40 text-neutral-900 dark:text-white font-bold'
+                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300'
+                  : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:border-bbc-red hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200'
               }`}
             >
               {/* Background Percentage Fill when voted */}
@@ -73,7 +73,7 @@ export default function InteractivePoll() {
                   <span>{option.text}</span>
                 </span>
                 {hasVoted && (
-                  <span className="font-mono font-bold text-neutral-900 mr-2 flex-shrink-0">
+                  <span className="font-mono font-bold text-neutral-900 dark:text-white mr-2 flex-shrink-0">
                     {percentage}%
                   </span>
                 )}
@@ -84,13 +84,13 @@ export default function InteractivePoll() {
       </div>
 
       {/* Footer Info */}
-      <div className="mt-4 pt-3 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
+      <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
         <span className="flex items-center gap-1">
           <Users className="w-3.5 h-3.5 text-neutral-400" />
           <span>إجمالي الأصوات: {totalVotes.toLocaleString('ar-EG')}</span>
         </span>
         {hasVoted ? (
-          <span className="text-emerald-700 font-bold flex items-center gap-1">
+          <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" /> شكراً لمشاركتك
           </span>
         ) : (

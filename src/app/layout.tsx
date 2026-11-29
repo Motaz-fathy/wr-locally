@@ -6,6 +6,7 @@ import BreakingNewsTicker from "@/components/BreakingNewsTicker";
 import Footer from "@/components/Footer";
 import HamsaWebReader from "@/components/HamsaWebReader";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -67,25 +68,44 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const themeInitScript = `
+    (function() {
+      try {
+        var saved = localStorage.getItem('hamsa_bbc_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       className={`${cairo.variable} ${ibmPlexArabic.variable}`}
     >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-bbc-black selection:bg-bbc-red selection:text-white">
-        <LanguageProvider>
-          <Header />
-          <BreakingNewsTicker />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <HamsaWebReader />
-        </LanguageProvider>
+      <body className="min-h-screen flex flex-col bg-white dark:bg-neutral-950 text-bbc-black dark:text-neutral-100 transition-colors duration-200 selection:bg-bbc-red selection:text-white">
+        <ThemeProvider>
+          <LanguageProvider>
+            <Header />
+            <BreakingNewsTicker />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <HamsaWebReader />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

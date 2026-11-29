@@ -23,16 +23,16 @@ export default function CategoryViewClient({ categorySlug }: CategoryViewClientP
   return (
     <div className="bbc-container py-8 max-w-5xl mx-auto px-4">
       <div className="border-b-4 border-bbc-red pb-3 mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-extrabold font-cairo text-neutral-900">
+        <h1 className="text-3xl font-extrabold font-cairo text-neutral-900 dark:text-white">
           {t('categoryTitle', 'category')}: <span className="text-bbc-red">{categoryName}</span>
         </h1>
-        <span className="text-xs text-neutral-500 font-mono">
+        <span className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
           {t('articleCount', 'category')}: {filteredArticles.length}
         </span>
       </div>
 
       {filteredArticles.length === 0 ? (
-        <div className="bg-neutral-50 p-8 rounded-lg text-center text-neutral-600">
+        <div className="bg-neutral-50 dark:bg-neutral-900 p-8 rounded-lg text-center text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800">
           <p className="text-lg">{t('noArticles', 'category')}</p>
           <Link href="/" className="mt-4 inline-block text-bbc-red font-bold hover:underline">
             {t('backToHome', 'category')}
@@ -44,23 +44,23 @@ export default function CategoryViewClient({ categorySlug }: CategoryViewClientP
             <Link
               key={article.id}
               href={`/articles/${article.slug}`}
-              className="bg-white border border-neutral-200 rounded-lg p-5 hover:shadow-md transition flex flex-col justify-between group"
+              className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-5 hover:shadow-md transition flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-bbc-red bg-red-50 px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-bbc-red bg-red-50 dark:bg-red-950/60 px-2 py-0.5 rounded">
                     {article.category}
                   </span>
                   <RenderModeBadge mode={article.renderMode} size="sm" />
                 </div>
-                <h2 className="text-xl font-bold font-cairo text-neutral-900 group-hover:text-bbc-red transition mb-2">
+                <h2 className="text-xl font-bold font-cairo text-neutral-900 dark:text-white group-hover:text-bbc-red transition mb-2">
                   {article.title}
                 </h2>
-                <p className="text-sm text-neutral-600 line-clamp-3 mb-4">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 mb-4">
                   {article.lead}
                 </p>
               </div>
-              <div className="text-xs text-neutral-400 font-mono border-t border-neutral-100 pt-3 flex justify-between">
+              <div className="text-xs text-neutral-400 font-mono border-t border-neutral-100 dark:border-neutral-800 pt-3 flex justify-between">
                 <span>{article.author.name}</span>
                 <span>
                   {t('readTime', 'category')}: {article.readingTimeMinutes} {t('minutes', 'category')}
@@ -72,13 +72,13 @@ export default function CategoryViewClient({ categorySlug }: CategoryViewClientP
       )}
 
       {/* Category Deep-Dive Editorial Dossier */}
-      <section className="mt-12 pt-8 border-t-2 border-neutral-200">
-        <div className="bg-neutral-50 rounded-2xl p-6 sm:p-8 border border-neutral-200 space-y-6">
-          <div className="border-b border-neutral-200 pb-3">
+      <section className="mt-12 pt-8 border-t-2 border-neutral-200 dark:border-neutral-800">
+        <div className="bg-neutral-50 dark:bg-neutral-900 rounded-2xl p-6 sm:p-8 border border-neutral-200 dark:border-neutral-800 space-y-6">
+          <div className="border-b border-neutral-200 dark:border-neutral-800 pb-3">
             <span className="text-xs font-bold text-bbc-red font-mono uppercase tracking-wider block mb-1">
               {language === 'ar' ? 'الملف التحريري المتخصص' : 'Specialized Editorial Dossier'}
             </span>
-            <h2 className="text-2xl font-black font-cairo text-neutral-900">
+            <h2 className="text-2xl font-black font-cairo text-neutral-900 dark:text-white">
               {categorySlug === 'sport'
                 ? language === 'ar'
                   ? 'التحليل الرياضي المعمق: ثورة التكتيك والتكنولوجيا في الملاعب الإنجليزية والأوروبية'
@@ -93,7 +93,7 @@ export default function CategoryViewClient({ categorySlug }: CategoryViewClientP
             </h2>
           </div>
 
-          <div className="space-y-4 text-neutral-800 leading-[1.85] text-sm sm:text-base">
+          <div className="space-y-4 text-neutral-800 dark:text-neutral-300 leading-[1.85] text-sm sm:text-base">
             {categorySlug === 'sport' ? (
               language === 'ar' ? (
                 <>

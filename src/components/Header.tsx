@@ -13,14 +13,18 @@ import {
   Layers, 
   Globe,
   ChevronDown,
-  Check
+  Check,
+  Sun,
+  Moon
 } from 'lucide-react';
 import RenderComparisonModal from './RenderComparisonModal';
 import { useLanguage, Language } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function Header() {
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
+  const { theme, toggleTheme, mounted } = useTheme();
   
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState('');
@@ -84,6 +88,26 @@ export default function Header() {
             </div>
             
             <div className="flex items-center gap-3">
+              {/* Theme Toggle Button (Desktop) */}
+              <button
+                onClick={toggleTheme}
+                className="flex items-center gap-1.5 text-xs text-neutral-200 hover:text-white font-medium px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 transition"
+                aria-label={t('header.theme.toggle', 'common')}
+                title={t('header.theme.toggle', 'common')}
+              >
+                {mounted && theme === 'dark' ? (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{t('header.theme.light', 'common')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-3.5 h-3.5 text-sky-400" />
+                    <span>{t('header.theme.dark', 'common')}</span>
+                  </>
+                )}
+              </button>
+
               {/* Language Selector Dropdown */}
               <div className="relative" ref={langDropdownRef}>
                 <button
@@ -210,6 +234,20 @@ export default function Header() {
 
             {/* Quick Actions */}
             <div className="flex items-center gap-2">
+              {/* Theme Toggle Button (Mobile/Tablet visible) */}
+              <button
+                onClick={toggleTheme}
+                className="flex lg:hidden items-center justify-center p-1.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 transition"
+                aria-label={t('header.theme.toggle', 'common')}
+                title={t('header.theme.toggle', 'common')}
+              >
+                {mounted && theme === 'dark' ? (
+                  <Sun className="w-4 h-4 text-amber-400" />
+                ) : (
+                  <Moon className="w-4 h-4 text-sky-400" />
+                )}
+              </button>
+
               {/* Language Toggle Button (Mobile/Tablet visible) */}
               <button
                 onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}

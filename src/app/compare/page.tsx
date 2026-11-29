@@ -31,10 +31,10 @@ export default function ComparePage() {
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-cairo text-neutral-950 leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-cairo text-neutral-950 dark:text-white leading-tight">
           {t('page.title', 'compare')}
         </h1>
-        <p className="text-neutral-600 text-base leading-relaxed">
+        <p className="text-neutral-600 dark:text-neutral-400 text-base leading-relaxed">
           {t('page.subtitle', 'compare')}
         </p>
       </div>
@@ -42,36 +42,36 @@ export default function ComparePage() {
       {/* Comparison Grid Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* 1. GSR / SSG */}
-        <div className="bg-white rounded-2xl border-2 border-emerald-200 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div className="bg-white dark:bg-neutral-900 rounded-2xl border-2 border-emerald-200 dark:border-emerald-900/60 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="p-2 rounded-xl bg-emerald-100 text-emerald-800">
+              <span className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400">
                 <Sparkles className="w-6 h-6" />
               </span>
               <RenderModeBadge mode="GSR" size="sm" showIcon={false} />
             </div>
 
-            <h3 className="text-lg font-bold text-neutral-900 font-cairo">
+            <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-cairo">
               {t('page.cards.gsr.title', 'compare')}
             </h3>
-            <p className="text-xs text-neutral-600 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {t('page.cards.gsr.desc', 'compare')}
             </p>
 
-            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 font-mono">
-              <div className="flex justify-between text-neutral-500">
+            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 dark:border-neutral-800 font-mono">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>زمن الاستجابة:</span>
-                <strong className="text-emerald-700 font-bold">
+                <strong className="text-emerald-700 dark:text-emerald-400 font-bold">
                   &lt; 20ms
                 </strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>حمل السيرفر:</span>
-                <strong className="text-emerald-700">0% (CDN Static)</strong>
+                <strong className="text-emerald-700 dark:text-emerald-400">0% (CDN Static)</strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>تحديث البيانات:</span>
-                <strong className="text-neutral-700">عند Build جديد</strong>
+                <strong className="text-neutral-700 dark:text-neutral-300">عند Build جديد</strong>
               </div>
             </div>
           </div>
@@ -86,34 +86,34 @@ export default function ComparePage() {
         </div>
 
         {/* 2. ISR */}
-        <div className="bg-white rounded-2xl border-2 border-purple-200 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div className="bg-white dark:bg-neutral-900 rounded-2xl border-2 border-purple-200 dark:border-purple-900/60 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="p-2 rounded-xl bg-purple-100 text-purple-800">
+              <span className="p-2 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-400">
                 <RefreshCw className="w-6 h-6" />
               </span>
               <RenderModeBadge mode="ISR" size="sm" showIcon={false} />
             </div>
 
-            <h3 className="text-lg font-bold text-neutral-900 font-cairo">
+            <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-cairo">
               {t('page.cards.isr.title', 'compare')}
             </h3>
-            <p className="text-xs text-neutral-600 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {t('page.cards.isr.desc', 'compare')}
             </p>
 
-            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 font-mono">
-              <div className="flex justify-between text-neutral-500">
+            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 dark:border-neutral-800 font-mono">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>زمن الاستجابة:</span>
-                <strong className="text-purple-700 font-bold">&lt; 35ms</strong>
+                <strong className="text-purple-700 dark:text-purple-400 font-bold">&lt; 35ms</strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>حمل السيرفر:</span>
-                <strong className="text-purple-700">منخفض جداً</strong>
+                <strong className="text-purple-700 dark:text-purple-400">منخفض جداً</strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>تحديث البيانات:</span>
-                <strong className="text-neutral-700">كل 30 ثانية</strong>
+                <strong className="text-neutral-700 dark:text-neutral-300">كل 30 ثانية</strong>
               </div>
             </div>
           </div>
@@ -128,36 +128,36 @@ export default function ComparePage() {
         </div>
 
         {/* 3. SSR */}
-        <div className="bg-white rounded-2xl border-2 border-amber-200 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div className="bg-white dark:bg-neutral-900 rounded-2xl border-2 border-amber-200 dark:border-amber-900/60 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="p-2 rounded-xl bg-amber-100 text-amber-800">
+              <span className="p-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400">
                 <Server className="w-6 h-6" />
               </span>
               <RenderModeBadge mode="SSR" size="sm" showIcon={false} />
             </div>
 
-            <h3 className="text-lg font-bold text-neutral-900 font-cairo">
+            <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-cairo">
               {t('page.cards.ssr.title', 'compare')}
             </h3>
-            <p className="text-xs text-neutral-600 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {t('page.cards.ssr.desc', 'compare')}
             </p>
 
-            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 font-mono">
-              <div className="flex justify-between text-neutral-500">
+            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 dark:border-neutral-800 font-mono">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>زمن الاستجابة:</span>
-                <strong className="text-amber-700 font-bold">
+                <strong className="text-amber-700 dark:text-amber-400 font-bold">
                   150ms - 350ms
                 </strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>حمل السيرفر:</span>
-                <strong className="text-amber-700">متوسط إلى مرتفع</strong>
+                <strong className="text-amber-700 dark:text-amber-400">متوسط إلى مرتفع</strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>تحديث البيانات:</span>
-                <strong className="text-neutral-700">لحظي (Real-time)</strong>
+                <strong className="text-neutral-700 dark:text-neutral-300">لحظي (Real-time)</strong>
               </div>
             </div>
           </div>
@@ -172,36 +172,36 @@ export default function ComparePage() {
         </div>
 
         {/* 4. CSR */}
-        <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div className="bg-white dark:bg-neutral-900 rounded-2xl border-2 border-blue-200 dark:border-blue-900/60 p-6 space-y-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="p-2 rounded-xl bg-blue-100 text-blue-800">
+              <span className="p-2 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-400">
                 <Laptop className="w-6 h-6" />
               </span>
               <RenderModeBadge mode="CSR" size="sm" showIcon={false} />
             </div>
 
-            <h3 className="text-lg font-bold text-neutral-900 font-cairo">
+            <h3 className="text-lg font-bold text-neutral-900 dark:text-white font-cairo">
               {t('page.cards.csr.title', 'compare')}
             </h3>
-            <p className="text-xs text-neutral-600 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               {t('page.cards.csr.desc', 'compare')}
             </p>
 
-            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 font-mono">
-              <div className="flex justify-between text-neutral-500">
+            <div className="space-y-1.5 pt-2 text-xs border-t border-neutral-100 dark:border-neutral-800 font-mono">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>زمن الاستجابة:</span>
-                <strong className="text-blue-700 font-bold">
+                <strong className="text-blue-700 dark:text-blue-400 font-bold">
                   &lt; 40ms + Realtime
                 </strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>حمل السيرفر:</span>
-                <strong className="text-blue-700">منخفض جداً</strong>
+                <strong className="text-blue-700 dark:text-blue-400">منخفض جداً</strong>
               </div>
-              <div className="flex justify-between text-neutral-500">
+              <div className="flex justify-between text-neutral-500 dark:text-neutral-400">
                 <span>تحديث البيانات:</span>
-                <strong className="text-neutral-700">فوري بالمتصفح</strong>
+                <strong className="text-neutral-700 dark:text-neutral-300">فوري بالمتصفح</strong>
               </div>
             </div>
           </div>
@@ -287,25 +287,25 @@ export default function ComparePage() {
       </section>
 
       {/* Comprehensive Architectural & Performance Dossier Section */}
-      <section className="bg-neutral-50 rounded-3xl p-6 sm:p-10 border border-neutral-200 space-y-6">
-        <div className="border-b border-neutral-200 pb-4">
+      <section className="bg-neutral-50 dark:bg-neutral-900 rounded-3xl p-6 sm:p-10 border border-neutral-200 dark:border-neutral-800 space-y-6">
+        <div className="border-b border-neutral-200 dark:border-neutral-800 pb-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bbc-red/10 text-bbc-red text-xs font-bold font-mono mb-2">
             <Layers className="w-3.5 h-3.5" />
             <span>{language === 'ar' ? 'تحليل معماري مقارن متقدم' : 'Advanced Architectural Benchmark'}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black font-cairo text-neutral-950">
+          <h2 className="text-2xl sm:text-3xl font-black font-cairo text-neutral-950 dark:text-white">
             {language === 'ar'
               ? 'مصفوفة الأداء والتكاليف واستراتيجيات التخزين المؤقت في بيئات الإنتاج الصحفي'
               : 'Performance Matrix, Infrastructure Costs, and Caching Strategies in Enterprise Media'}
           </h2>
-          <p className="text-neutral-600 text-sm mt-1">
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm mt-1">
             {language === 'ar'
               ? 'دراسة تفصيلية تقارن أزمنة الاستجابة، استهلاك الخوادم، ومؤشرات الويب الحيوية Core Web Vitals عبر الأنماط الأربعة'
               : 'A detailed evaluation comparing response latency, server consumption, and Core Web Vitals across Next.js 14 rendering modes.'}
           </p>
         </div>
 
-        <div className="space-y-4 text-neutral-800 leading-[1.85] text-sm sm:text-base">
+        <div className="space-y-4 text-neutral-800 dark:text-neutral-300 leading-[1.85] text-sm sm:text-base">
           {language === 'ar' ? (
             <>
               <p>

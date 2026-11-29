@@ -15,6 +15,11 @@
   --font-arabic-body: var(--font-ibm-plex-arabic), system-ui, -apple-system, sans-serif;
 }
 
+html.dark {
+  --bbc-light-gray: #1c1c1c;
+  --bbc-border: #262626;
+}
+
 @layer base {
   * {
     border-color: var(--bbc-border);
@@ -29,6 +34,11 @@
     color: #141414;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #0a0a0a;
+    color: #f5f5f5;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -76,6 +86,16 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #141414;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #525252;
 }
 
 /* BBC Red Accent Line */
@@ -132,6 +152,11 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+html.dark .glass-panel {
+  background: rgba(20, 20, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel-dark {
