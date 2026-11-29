@@ -60,7 +60,8 @@ function HamsaWebReaderContent({
     (searchParams.get("theme") as "dark" | "light") || theme || siteTheme;
   const activeLanguage = searchParams.get("language") || language;
   const activeLanguages = searchParams.get("languages") || languages;
-  const activeUiLanguage = searchParams.get("uiLanguage") || uiLanguage || undefined;
+  const activeUiLanguage =
+    searchParams.get("uiLanguage") || uiLanguage || undefined;
 
   useEffect(() => {
     if (typeof window !== "undefined") {
