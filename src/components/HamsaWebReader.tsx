@@ -23,11 +23,11 @@ const DEFAULT_PROJECT_ID =
 
 const DEFAULT_BASE_URL =
   process.env.NEXT_PUBLIC_HAMSA_BASE_URL ||
-  "https://mails-blast-common-replied.trycloudflare.com";
+  "https://might-assessing-bench-url.trycloudflare.com";
 
 const DEFAULT_API_URL =
   process.env.NEXT_PUBLIC_HAMSA_API_URL ||
-  "https://mails-blast-common-replied.trycloudflare.com/api";
+  "https://might-assessing-bench-url.trycloudflare.com/api";
 
 function HamsaWebReaderContent({
   projectId = DEFAULT_PROJECT_ID,
