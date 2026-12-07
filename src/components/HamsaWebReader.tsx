@@ -23,11 +23,11 @@ const DEFAULT_PROJECT_ID =
 
 const DEFAULT_BASE_URL =
   process.env.NEXT_PUBLIC_HAMSA_BASE_URL ||
-  "https://parcel-usual-apparel-mobility.trycloudflare.com";
+  "https://jay-acquire-mug-launch.trycloudflare.com";
 
 const DEFAULT_API_URL =
   process.env.NEXT_PUBLIC_HAMSA_API_URL ||
-  "https://parcel-usual-apparel-mobility.trycloudflare.com/api";
+  "https://jay-acquire-mug-launch.trycloudflare.com/api";
 
 function HamsaWebReaderContent({
   projectId = DEFAULT_PROJECT_ID,
