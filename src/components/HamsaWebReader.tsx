@@ -33,7 +33,7 @@ function HamsaWebReaderContent({
   projectId = DEFAULT_PROJECT_ID,
   baseUrl = DEFAULT_BASE_URL,
   apiUrl = DEFAULT_API_URL,
-  placement = "floating",
+  placement = "inline",
   theme,
   language = "EGY",
   languages,
