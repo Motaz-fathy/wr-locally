@@ -23,11 +23,11 @@ const DEFAULT_PROJECT_ID =
 
 const DEFAULT_BASE_URL =
   process.env.NEXT_PUBLIC_HAMSA_BASE_URL ||
-  "https://compatible-colored-universities-seen.trycloudflare.com";
+  "https://journey-casa-passion-bigger.trycloudflare.com";
 
 const DEFAULT_API_URL =
   process.env.NEXT_PUBLIC_HAMSA_API_URL ||
-  "https://compatible-colored-universities-seen.trycloudflare.com/api";
+  "https://journey-casa-passion-bigger.trycloudflare.com/api";
 
 function HamsaWebReaderContent({
   projectId = DEFAULT_PROJECT_ID,
